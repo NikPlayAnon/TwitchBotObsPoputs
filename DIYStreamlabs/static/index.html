@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Live Messages</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #111; color: #fff; }
+    #overlay {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.7);
+      padding: 20px 30px;
+      border-radius: 8px;
+      font-size: 32px;
+      display: none;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    #form { padding: 20px; }
+    input[type="text"] { width: 60%; padding:8px; }
+    button { padding:8px 12px; }
+  </style>
+</head>
+<body>
+  <div id="overlay"></div>
+
+  <div id="form">
+    <form id="sendForm">
+      <input id="msg" name="message" autocomplete="off" placeholder="Type a message" />
+      <button type="submit">Send</button>
+    </form>
+    <p>Open this page in multiple tabs to see broadcast.</p>
+  </div>
+
+  <script>
+    const overlay = document.getElementById("overlay");
+    const evtSource = new EventSource("/events");
+
+    evtSource.onmessage = function(e) {
+      try {
+        const data = JSON.parse(e.data);
+        showMessage(data.message, 3000); // show for 3s
+      } catch (err) {
+        console.error("Invalid message", err);
+      }
+    };
+
+    evtSource.onerror = function(e) {
+      console.warn("EventSource error", e);
+    };
+
+    function showMessage(text, ms) {
+      overlay.textContent = text;
+      overlay.style.display = "block";
+      overlay.style.opacity = "1";
+      // simple fade out after ms
+      setTimeout(() => {
+        overlay.style.transition = "opacity 0.6s";
+        overlay.style.opacity = "0";
+        setTimeout(() => overlay.style.display = "none", 600);
+      }, ms);
+    }
+
+    // optional: local form to POST to /send
+    document.getElementById("sendForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("msg");
+      const val = input.value.trim();
+      if (!val) return;
+      const form = new FormData();
+      form.append("message", val);
+      await fetch("/send", { method: "POST", body: form });
+      input.value = "";
+    });
+  </script>
+</body>
+</html>

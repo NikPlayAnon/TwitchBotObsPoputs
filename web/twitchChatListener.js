@@ -23,24 +23,24 @@
 */
 
 // Change the value of this variable to the name of your Twitch channel.
-const TWITCH_CHANNEL_NAME = "CHANGEME";
+const TWITCH_CHANNEL_NAME = "Wyver_Streamer";
 
 const CUSTOM_REWARD_ID_DICTIONARY = {
     // Replace this "CUSTOM_REWARD_ID_01" string with a Custom Reward ID.
     // It'll look something like:
     // "f0724737-07e7-4787-8bf8-241556c36359"
-    "CUSTOM_REWARD_ID_01": {
+    "0b2f25cf-f240-4824-a311-4c5a72c45ad3": {
         // This name is just for your convenience so you can remember what the reward is called.
         // This name isn't referenced elsewhere in the code.
-        "name": "Custom Reward Name 01",
+        "name": "Choose Topic",
         // Change this to the function you want this script to call when someone redeems this reward.
         "action": customRewardAction01
     },
     // Follow the same instructions as above to add as many custom reward/action pairs as you want.
-    "CUSTOM_REWARD_ID_02": {
-        "name": "Custom Reward Name 02",
-        "action": customRewardAction02
-    }
+    // "CUSTOM_REWARD_ID_02": {
+    //     "name": "Custom Reward Name 02",
+    //     "action": customRewardAction02
+    // }
 };
 
 // This is the function that will be called when "Custom Reward Action 01" is triggered.
@@ -53,13 +53,13 @@ function customRewardAction01() {
 }
 
 // This is the function that will be called when "Custom Reward Action 02" is triggered.
-function customRewardAction02() {
-    console.log(`Custom Reward Action 02 Triggered!`);
-    fetch('http://localhost:8088/?customRewardAction02', {
-        mode: 'no-cors'
-    }).then((response) => { })
-        .catch((error) => { });
-}
+// function customRewardAction02() {
+//     console.log(`Custom Reward Action 02 Triggered!`);
+//     fetch('http://localhost:8088/?customRewardAction02', {
+//         mode: 'no-cors'
+//     }).then((response) => { })
+//         .catch((error) => { });
+// }
 
 ComfyJS.onChat = (user, message, flags, self, extra) => {
     // Uncomment this line of code if you need more debugging information about messages coming through your Twitch Chat.
