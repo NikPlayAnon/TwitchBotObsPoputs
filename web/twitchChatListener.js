@@ -44,12 +44,12 @@ const CUSTOM_REWARD_ID_DICTIONARY = {
 };
 
 // This is the function that will be called when "Custom Reward Action 01" is triggered.
-function customRewardAction01() {
+function customRewardAction01(message) {
     console.log(`Custom Reward Action 01 Triggered!`);
-    fetch('http://localhost:8088/?customRewardAction01', {
-        mode: 'no-cors'
+    fetch('http://localhost:8088/?reward=customRewardAction01\&message='+message, {
+        mode: 'no-cors', 
     }).then((response) => { })
-        .catch((error) => { });
+        .catch((error) => { }); 
 }
 
 // This is the function that will be called when "Custom Reward Action 02" is triggered.
@@ -63,12 +63,16 @@ function customRewardAction01() {
 
 ComfyJS.onChat = (user, message, flags, self, extra) => {
     // Uncomment this line of code if you need more debugging information about messages coming through your Twitch Chat.
-    //console.log(`Got Chat!\nUser: ${user}\nMessage: ${message}\nFlags: ${JSON.stringify(flags)}\nSelf: ${self}\nExtra: ${JSON.stringify(extra)}`);
+    // console.log(`Got Chat!\nUser: ${user}\nMessage: ${message}\nFlags: ${JSON.stringify(flags)}\nSelf: ${self}\nExtra: ${JSON.stringify(extra)}`);
+
+    //check if the message is safe
+    const allowed = /^[A-Za-z0-9 .,!?\-_'"]{1,1000}$/;
+    if (!allowed.test(message)) throw new Error('Invalid content');
 
     // If we've received all of the information necessary to take action on a message we've received from Twitch Chat...
     if (flags && flags.customReward && extra && extra.customRewardId) {
         let rewardID = extra.customRewardId;
-
+ 
         console.log(`Someone redeemed a custom reward with ID: \`${rewardID}\`.\nTheir chat message was: "${message}"`);
 
         if (!CUSTOM_REWARD_ID_DICTIONARY[rewardID]) {
@@ -81,7 +85,7 @@ ComfyJS.onChat = (user, message, flags, self, extra) => {
             return;
         }
 
-        CUSTOM_REWARD_ID_DICTIONARY[rewardID].action();
+        CUSTOM_REWARD_ID_DICTIONARY[rewardID].action(message);
     }
 }
 
