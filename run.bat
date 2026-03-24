@@ -12,7 +12,7 @@ pushd "%BASE%web" || (
   exit /b 1
 )
 start "WebWindow" cmd /k "cd /d \"%CD%\" & python -m http.server 80 & pause"
-cmd /c "timeout /t 3 /nobreak >nul & start "" "http://localhost""
+cmd /c "timeout /t 3 /nobreak >nul & start "" "http://localhost" & timeout /t 3 /nobreak >nul"
 popd
 
 rem Second window: ./bot

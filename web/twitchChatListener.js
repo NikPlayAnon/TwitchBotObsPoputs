@@ -23,13 +23,13 @@
 */
 
 // Change the value of this variable to the name of your Twitch channel.
-const TWITCH_CHANNEL_NAME = "Wyver_Streamer";
+const TWITCH_CHANNEL_NAME = "CHANGEME";
 
 const CUSTOM_REWARD_ID_DICTIONARY = {
     // Replace this "CUSTOM_REWARD_ID_01" string with a Custom Reward ID.
     // It'll look something like:
     // "f0724737-07e7-4787-8bf8-241556c36359"
-    "0b2f25cf-f240-4824-a311-4c5a72c45ad3": {
+    "CUSTOM_REWARD_ID_01": {
         // This name is just for your convenience so you can remember what the reward is called.
         // This name isn't referenced elsewhere in the code.
         "name": "Choose Topic",
